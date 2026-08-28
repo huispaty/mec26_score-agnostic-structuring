@@ -106,7 +106,8 @@ def create_alignments(
 
     composer = composer.split()[-1]
     out_dir = Path(out_path) / composer / f"{composition_id}"
-    os.makedirs(out_dir, exist_ok=True)
+    if os.path.exists(out_dir):
+        return
 
     # return if there's only 1 performance
     group = ATEPP_meta[ATEPP_meta["composition_id"] == int(composition_id)]
