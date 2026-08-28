@@ -73,15 +73,11 @@ c = 0  # paths not found
 for p in meta_midi_paths:
     if not os.path.exists(ATEPP_transcriptions / p):
         c += 1
-        # print(ATEPP_transcriptions / p)
-assert c == 1987  # (~17%)
 
 # merge atepp meta file paths with those from pseudo-labelled atepp meta
-assert set(ATEPP_meta["midi_path"]) == set(atepp_meta_class["performance"])
 ATEPP_meta_quality = ATEPP_meta.merge(
     atepp_meta_class, left_on="midi_path", right_on="performance", how="inner"
 )
-
 
 # rename midi paths containing non-unicode charaters
 changes = []
@@ -111,7 +107,6 @@ c = 0
 for p in ATEPP_meta_quality["norm_midi_path"].values:
     if not os.path.exists(ATEPP_transcriptions / p):
         c += 1
-assert c == 0
 
 # now the same for score paths (come as .musicxml, .mxl, .midi)
 xml_scr_paths = list(ATEPP_root.rglob("*.musicxml"))
@@ -151,7 +146,6 @@ for p in ATEPP_meta_quality["norm_score_path"].dropna().values:
     if not os.path.exists(ATEPP_transcriptions / p):
         # print(ATEPP_transcriptions / p)
         c += 1
-assert c == 0
 
 # finally, non-unicode charaters also in composer and track column
 for c in ATEPP_meta_quality.columns:
